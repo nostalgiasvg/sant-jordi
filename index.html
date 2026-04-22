@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sant Jordi · L'Eva</title>
+<style>
+
+@font-face {
+  font-family: 'CP';
+  src: url('fonts/CourierPrime-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal;
+}
+@font-face {
+  font-family: 'CP';
+  src: url('fonts/CourierPrime-Italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic;
+}
+@font-face {
+  font-family: 'CP';
+  src: url('fonts/CourierPrime-Bold.woff2') format('woff2');
+  font-weight: 700; font-style: normal;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --lt: #e4e1d9;
+  --dk: #525249;
+  --ink: #1c1914;
+  --f: 'CP', 'Courier New', monospace;
+  --sz: 13.5px;
+  --lh: 1.72;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--f); background: var(--lt); color: var(--ink); overflow-x: hidden; }
+
+/* ── fade ── */
+.fd { opacity: 0; transition: opacity 1.1s ease; }
+.fd.on { opacity: 1; }
+
+/* ════════════════════════════════
+   S1 · COVER
+════════════════════════════════ */
+.s1 {
+  position: relative;
+  height: 100vh;
+  background: var(--dk);
+}
+
+.s1-bl, .s1-br {
+  position: absolute;
+  bottom: 48px;
+  font-size: var(--sz);
+  line-height: var(--lh);
+  color: var(--lt);
+  letter-spacing: 0.02em;
+}
+.s1-bl { left: 56px; }
+.s1-br { right: 56px; text-align: right; }
+
+/* ════════════════════════════════
+   S2 · ASCII
+════════════════════════════════ */
+.s2 {
+  position: relative;
+  height: 100vh;
+  background: var(--dk);
+  overflow: hidden;
+}
+
+#aa {
+  display: block;
+  font-family: var(--f);
+  font-size: 7px;
+  line-height: 1.05;
+  letter-spacing: 0;
+  white-space: pre;
+  color: rgba(228, 225, 217, 0.8);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ════════════════════════════════
+   S3 · POEM
+════════════════════════════════ */
+.s3 {
+  background: var(--lt);
+  padding: 72px 56px 100px;
+  min-height: 100vh;
+}
+
+.s3-grid {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 0 72px;
+  max-width: 1180px;
+  margin: 0 auto;
+  /* min-height matches right column naturally */
+}
+
+/* left col: poem text — top and bottom */
+.s3-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 6px 0 0;
+}
+
+.s3-p {
+  font-size: var(--sz);
+  line-height: var(--lh);
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.s3-arrow {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  margin-top: 20px;
+  opacity: 0.7;
+}
+
+.s3-spacer { height: 160px; }
+
+/* right col: image then note */
+.s3-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.s3-img {
+  width: 100%;
+  display: block;
+  /* preserve natural aspect ratio */
+}
+
+.s3-note {
+  margin-top: 44px;
+  font-size: var(--sz);
+  line-height: var(--lh);
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.s3-note-arrow {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  margin-top: 20px;
+  opacity: 0.7;
+}
+
+/* ════════════════════════════════
+   S4 · PDF
+════════════════════════════════ */
+.s4 {
+  position: relative;
+  min-height: 100vh;
+  background: var(--dk);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 56px;
+}
+
+.s4-frame {
+  width: 72%;
+  max-width: 860px;
+  background: #fff;
+}
+
+.s4-frame iframe {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  border: none;
+}
+
+.s4-br {
+  position: absolute;
+  bottom: 48px;
+  right: 56px;
+  font-size: var(--sz);
+  line-height: var(--lh);
+  color: var(--lt);
+  letter-spacing: 0.05em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════
+   MOBILE
+════════════════════════════════ */
+@media (max-width: 720px) {
+  .s1-bl { left: 28px; font-size: 12px; bottom: 36px; }
+  .s1-br { right: 28px; font-size: 12px; bottom: 36px; }
+
+  .s3 { padding: 56px 28px 80px; }
+  .s3-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .s3-left {
+    justify-content: flex-start;
+    gap: 0;
+    margin-bottom: 56px;
+  }
+  /* on mobile show spacer between top and bottom text */
+  .s3-spacer { height: 48px; }
+  .s3-right { order: 2; }
+
+  .s4 { padding: 48px 24px; }
+  .s4-frame { width: 94%; }
+  .s4-frame iframe { height: 60vh; }
+  .s4-br { font-size: 11px; right: 28px; bottom: 28px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ════ S1: COVER ════ -->
+<section class="s1">
+  <p class="s1-bl fd">PER: L'EVA<br>EDICIÓ ÚNICA E<br>INTRANSFERIBLE<br>AMB TOT ♡</p>
+  <p class="s1-br fd">MADRID<br>SANT JORDI<br>ABRIL 2026</p>
+</section>
+
+<!-- ════ S3: POEM ════ -->
+<section class="s3">
+  <div class="s3-grid">
+
+    <div class="s3-left">
+      <!-- top text -->
+      <div>
+        <p class="s3-p fd">de vegades la vida et porta regals<br>en els moments que més els necessites.</p>
+        <span class="s3-arrow fd">↓</span>
+      </div>
+      <!-- spacer — on mobile becomes a real element -->
+      <div class="s3-spacer"></div>
+      <!-- bottom text -->
+      <div>
+        <p class="s3-p fd">de vegades<br>tenen forma de llibre.<br><br>altres,<br>com en el meu cas amb tu,<br>de persones.</p>
+      </div>
+    </div>
+
+    <div class="s3-right">
+      <img class="s3-img fd" src="flower.png" alt="" />
+      <p class="s3-note fd">no he pogut aconseguir un llibre<br>on poder doblegar els cantons per<br>marcar les pàgines que més<br>t'agraden.<br><br>però, en una ostentació de<br>tecnologia, espero que et serveixi<br>aquesta versió i puguis fer<br>screenshots mentre tornes a casa<br>amb bus.</p>
+      <span class="s3-note-arrow fd">↓</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════ S4: PDF ════ -->
+<section class="s4">
+  <div class="s4-frame fd">
+    <iframe
+      src="https://drive.google.com/file/d/1_GWynH4DbTfal9ij109h_DhuJ4Oh_ciZ/preview"
+      title="El regal de Sant Jordi"
+      loading="lazy"
+      allow="autoplay"
+    ></iframe>
+  </div>
+  <p class="s4-br fd">FELIZ SANT JORDI<br>AUNQUE SEA EN MADRID</p>
+</section>
+
+<script>
+/* ── fade-in on scroll ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fd').forEach(el => obs.observe(el));
+
+/* cover fades in on load */
+setTimeout(() => {
+  document.querySelectorAll('.s1 .fd').forEach((el, i) =>
+    setTimeout(() => el.classList.add('on'), 400 + i * 250)
+  );
+}, 100);
+
+/* ── ASCII art from flower.png ── */
+(function generateASCII() {
+  const pre = document.getElementById('aa');
+  const cv  = document.getElementById('cv');
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    const section = document.querySelector('.s2');
+    const W = section.clientWidth;
+    const H = section.clientHeight;
+
+    const cw = 4.21;
+    const ch = 7.35;
+    const cols = Math.floor(W / cw);
+    const rows = Math.floor(H / ch);
+
+    cv.width  = cols;
+    cv.height = rows;
+    const ctx = cv.getContext('2d');
+    ctx.drawImage(img, 0, 0, cols, rows);
+
+    const chars = ' .\'`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$';
+
+    try {
+      let art = '';
+      for (let r = 0; r < rows; r++) {
+        const row = ctx.getImageData(0, r, cols, 1).data;
+        for (let c = 0; c < cols; c++) {
+          const i = c * 4;
+          const b = (row[i] * 0.299 + row[i+1] * 0.587 + row[i+2] * 0.114) / 255;
+          art += chars[Math.round(b * (chars.length - 1))];
+        }
+        art += '\n';
+      }
+      pre.textContent = art;
+    } catch(e) {
+      /* CORS blocked (file:// protocol) — show a fallback dense pattern */
+      const fallbackChars = '.-=+*#@%';
+      let art = '';
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const n = Math.sin(r * 0.3 + c * 0.15) * Math.cos(r * 0.1 - c * 0.2);
+          art += fallbackChars[Math.abs(Math.floor(n * 4 + 4)) % fallbackChars.length];
+        }
+        art += '\n';
+      }
+      pre.textContent = art;
+    }
+  };
+  img.src = 'flower.png';
+})();
+</script>
+
+</body>
+</html>
